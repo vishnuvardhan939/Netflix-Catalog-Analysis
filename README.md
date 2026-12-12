@@ -2,7 +2,7 @@
 
 An end-to-end analytics project on the Netflix Titles dataset (**8,807 movies and TV shows**). Python (Pandas) cleans the data, and Power BI turns it into an interactive dashboard that shows what is in Netflix's catalog and how it grew.
 
-![Netflix Power BI Dashboard](images/dashboard-preview.png)
+![Netflix Power BI Dashboard](https://github.com/vishnuvardhan939/Netflix-Catalog-Analysis/blob/dbd92ebe17f1f98b9b31f0809315e55cdd9c2a60/images/dashboard_screenshot.png)
 
 ---
 
