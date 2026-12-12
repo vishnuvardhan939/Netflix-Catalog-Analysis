@@ -1,27 +1,47 @@
-
 # 🎬 Netflix Catalog Analysis | Python & Power BI
 
-## 📊 Project Overview
+An end-to-end analytics project on the Netflix Titles dataset (**8,807 movies and TV shows**). Python (Pandas) cleans the data, and Power BI turns it into an interactive dashboard that shows what is in Netflix's catalog and how it grew.
 
-This project is an end-to-end **Data Analytics project** that analyzes the Netflix Titles dataset containing **8,807 movies and TV shows**.
+![Netflix Power BI Dashboard](images/dashboard-preview.png)
 
-The project uses **Python (Pandas)** for data cleaning and preprocessing, followed by **Power BI** for interactive data visualization and insight generation.
+---
 
-The objective is to understand Netflix's content library by analyzing content types, release trends, monthly additions, country distribution, genres, and maturity ratings.
+## 📌 Business Problem
 
-Through this project, raw data is transformed into a structured and analysis-ready dataset, helping uncover meaningful patterns in Netflix's content catalog.
+A content or strategy team wants to understand the make-up of Netflix's library: **what types of titles it holds, where they come from, which genres dominate, and when titles were added**, so it can spot patterns in how the catalog was built.
+
+---
+
+## 🔍 Key Findings
+
+- **Catalog mix:** Movies make up **6,131 titles (69.62%)** and TV shows **2,676 (30.38%)**, so about 7 in 10 titles are movies.
+- **Release years:** Release counts rose sharply after 2015 and peaked in **2018 with 1,147 titles**.
+- **Monthly additions:** **July** had the most additions (**827 titles**) and **February** the fewest (**563**), so July saw about **47% more** additions than February.
+- **Countries:** The **United States** contributed the most titles, followed by **India (972 titles)** and the **United Kingdom**. **831 titles** had no country listed.
+- **Genres:** The top genre groups were *Dramas, International Movies* (362), *Documentaries* (359) and *Stand-Up Comedy* (334).
+- **Maturity ratings:** **TV-MA and TV-14 together make up about 60.9%** of the catalog, so most content targets teens and adults.
+
+*Country and genre fields hold several comma-separated values, so counts depend on how they are grouped. Findings describe this dataset only and do not prove cause.*
+
+---
+
+## 💡 Business Insights
+
+- **Movie-heavy library:** With about 70% movies, the catalog leans toward films over series.
+- **Growth in recent releases:** The jump after 2015 shows the library is weighted toward recent content.
+- **Seasonal pattern:** Additions peak in the summer (July) and dip in February, which could guide release planning.
+- **Geographic spread:** India's strong presence shows content is not limited to the US.
+- **Audience focus:** The TV-MA and TV-14 share shows a focus on mature and teen audiences.
 
 ---
 
 ## 🎯 Project Objectives
 
-- Analyze the distribution of movies and TV shows on Netflix.
-- Understand content release trends across different years.
-- Identify monthly patterns in Netflix content additions.
-- Explore the leading content-producing countries.
-- Identify the most common genres and maturity ratings.
-- Perform data cleaning and preprocessing using Python and Pandas.
-- Develop an interactive Power BI dashboard to communicate insights.
+- Analyze the split between movies and TV shows.
+- Study release trends across years and monthly additions.
+- Find the leading countries, genres and maturity ratings.
+- Clean and prepare the data using Python and Pandas.
+- Build an interactive Power BI dashboard.
 
 ---
 
@@ -31,180 +51,82 @@ Through this project, raw data is transformed into a structured and analysis-rea
 |---|---|
 | Python 3 | Data cleaning and preprocessing |
 | Pandas | Data manipulation and transformation |
-| Power BI Desktop | Interactive dashboard development |
-| DAX | Dashboard calculations and measures |
-| CSV | Raw and cleaned dataset storage |
-| Jupyter Notebook / Python | Data exploration and analysis |
+| Power BI Desktop | Interactive dashboard |
+| DAX | Dashboard measures and calculations |
+| CSV | Raw and cleaned data storage |
 
 ---
 
-## 📂 Dataset Overview
+## 📂 Dataset
 
-- **Dataset:** Netflix Titles Dataset
-- **Total Records:** 8,807
-- **Total Columns:** 12
-- **Content Types:** Movies and TV Shows
-- **Release Period:** 1925–2021
-- **Netflix Addition Period:** January 2008 – September 2021
-- **Source:** Public Netflix Titles dataset
+- **Dataset:** Netflix Titles (public dataset)
+- **Records:** 8,807
+- **Columns:** 12
+- **Content types:** Movies and TV Shows
+- **Release years:** 1925–2021
+- **Added to Netflix:** January 2008 – September 2021
+- **Raw file:** `data/netflix_titles.csv`
+- **Cleaned file:** `data/cleaned_netflix_dataset.csv`
 
-### Important Dataset Columns
+### Key Columns
 
 | Column | Description |
 |---|---|
-| `show_id` | Unique catalog identifier |
+| `show_id` | Unique catalog ID |
 | `type` | Movie or TV Show |
-| `title` | Program name |
-| `director` | Director name |
+| `title` | Title name |
+| `director` | Director |
 | `cast` | Cast members |
 | `country` | Production country |
-| `date_added` | Date the title was added to Netflix |
+| `date_added` | Date added to Netflix |
 | `release_year` | Original release year |
-| `rating` | Maturity classification |
-| `duration` | Movie duration or TV show seasons |
+| `rating` | Maturity rating |
+| `duration` | Movie length or number of seasons |
 | `listed_in` | Genre or category |
-| `description` | Content synopsis |
+| `description` | Short synopsis |
 
 ---
 
 ## 🔄 Project Workflow
 
-### 1. Data Collection
+### 1. Data Cleaning (`scripts/datasetcleaning.py`)
 
-- Imported the original Netflix Titles CSV dataset.
-- Examined the dataset structure and column names.
-- Checked the number of records and attributes.
-- Reviewed data types and missing values.
+- Loaded the raw CSV into a Pandas DataFrame.
+- Renamed columns to snake_case.
+- Checked for and removed duplicate rows (found: [X]).
+- Replaced missing text values with `Unknown`.
+- Filled missing numeric values with the median.
+- Trimmed extra spaces in text columns.
+- Validated the result and saved the cleaned CSV.
 
-### 2. Data Cleaning Using Python & Pandas
+**Result:** 8,807 records, 12 columns, 0 missing values.
 
-Performed data cleaning using the Python script `datasetcleaning.py`.
+### 2. Exploratory Data Analysis
 
-The following operations were performed:
+- Compared movies and TV shows.
+- Looked at release years, monthly additions, countries, genres and ratings.
 
-- Loaded the raw CSV dataset into a Pandas DataFrame.
-- Standardized column names using snake_case.
-- Identified and removed duplicate records.
-- Handled missing text values by replacing them with `Unknown`.
-- Handled missing numeric values using the median.
-- Removed unnecessary leading and trailing whitespace.
-- Validated the dataset after cleaning.
-- Exported the cleaned dataset into a new CSV file.
+### 3. Dashboard Development (`dashboard/Netflix_Dashboard.pbix`)
 
-**Final Cleaning Result:**
-
-- Total Records: 8,807
-- Total Columns: 12
-- Missing Values: 0
-
-### 3. Exploratory Data Analysis (EDA)
-
-Analyzed the cleaned dataset to understand:
-
-- Movie and TV show distribution.
-- Content release trends by year.
-- Monthly Netflix content additions.
-- Country-wise content distribution.
-- Genre-wise content distribution.
-- Maturity rating distribution.
-
-### 4. Dashboard Development
-
-- Imported the cleaned CSV dataset into Power BI.
-- Created KPI cards to summarize key metrics.
-- Developed charts to identify content trends.
-- Added interactive slicers for filtering.
-- Designed a Netflix-themed dashboard using red and black colors.
-- Enabled cross-filtering between dashboard visuals.
+- Loaded the cleaned CSV into Power BI.
+- Built KPI cards, charts and a title detail table.
+- Added slicers and cross-filtering.
+- Used a red and black Netflix-style theme.
 
 ---
 
-## 📸 Power BI Dashboard
-
-### Netflix Catalog Analysis Dashboard
-
-![Netflix Power BI Dashboard](https://github.com/vishnuvardhan939/Netflix-Catalog-Analysis/blob/4ce9bac8e3e6b4997f8c0999dbb12d3ddf2b0226/dashboard_screenshot.png)
-
-**Dashboard Type:** Single-page interactive Power BI dashboard.
-
-### Dashboard Components
+## 📊 Dashboard Components
 
 | Visualization | Purpose |
 |---|---|
-| Total Shows | Display the total number of titles |
-| Total Movies | Display the number of movies |
-| Total TV Shows | Display the number of TV shows |
-| Count of Shows by Month | Identify monthly content addition patterns |
-| Count of Shows by Type | Compare movies and TV shows |
-| Count of Shows by Year | Analyze content release trends |
-| Top 5 Countries by Shows | Identify leading content-producing countries |
-| Total Shows by Genre | Explore popular content categories |
-| Title Detail Table | Display individual title information |
-| Interactive Slicers | Filter by date, type, and country |
-
-### Dashboard Design
-
-- Netflix-inspired red and black theme.
-- KPI cards for important metrics.
-- Interactive dropdown slicers.
-- Data labels for easier interpretation.
-- Cross-filtering between visualizations.
-
----
-
-## 🔍 Key Findings
-
-The analysis highlighted the following insights:
-
-### 1. Content Distribution
-
-- Total titles: **8,807**
-- Movies: **6,131 (69.62%)**
-- TV Shows: **2,676 (30.38%)**
-
-Movies represent approximately 70% of the Netflix catalog in this dataset.
-
-### 2. Content Release Trends
-
-- Content additions increased significantly after 2015.
-- The highest release-year count was recorded in **2018, with 1,147 titles**.
-
-### 3. Monthly Content Additions
-
-- July recorded the highest number of additions, with **827 titles**.
-- February recorded the lowest number, with **563 titles**.
-
-### 4. Country Distribution
-
-- The United States contributed the largest number of titles.
-- India ranked among the leading countries, with **972 titles**.
-- The United Kingdom was another major content-producing country.
-- 831 titles had an unknown country value after cleaning.
-
-### 5. Genre Distribution
-
-The leading genre groups included:
-
-- Dramas, International Movies – 362 titles.
-- Documentaries – 359 titles.
-- Stand-Up Comedy – 334 titles.
-
-### 6. Maturity Ratings
-
-TV-MA and TV-14 together represented approximately **60.9%** of the catalog.
-
-*Note: Country and genre values can contain multiple comma-separated categories. Counts may differ depending on how these values are handled in the analysis.*
-
----
-
-## 💡 Business Insights & Recommendations
-
-- **Content Strategy:** The movie and TV show distribution can help understand the composition of the catalog.
-- **Release Trends:** Historical release patterns can support content trend analysis.
-- **Seasonal Analysis:** Monthly addition patterns can help identify periods with higher catalog additions.
-- **Geographical Analysis:** Country-wise distribution can help understand the geographical diversity of content.
-- **Genre Analysis:** Popular genre groups can provide insights into the composition of the content library.
-- **Data-Driven Decisions:** Interactive dashboards make it easier to explore catalog information and identify patterns.
+| Total Shows / Movies / TV Shows | KPI cards with total counts |
+| Shows by Month | Monthly addition pattern |
+| Shows by Type | Movies vs TV shows |
+| Shows by Year | Release trends |
+| Top 5 Countries | Leading content-producing countries |
+| Shows by Genre | Popular categories |
+| Title Detail Table | Individual title information |
+| Slicers | Filter by date, type and country |
 
 ---
 
@@ -212,94 +134,72 @@ TV-MA and TV-14 together represented approximately **60.9%** of the catalog.
 
 ```text
 Netflix-Catalog-Analysis/
-│
+├── data/
+│   ├── netflix_titles.csv
+│   └── cleaned_netflix_dataset.csv
+├── scripts/
+│   └── datasetcleaning.py
+├── dashboard/
+│   ├── Netflix_Dashboard.pbix
+│   └── Netflix_Dashboard_Analysis_Report.pdf
 ├── images/
-│   └── dashboard.png
-│
-├── netflix_titles.csv
-├── cleaned_netflix_dataset.csv
-├── datasetcleaning.py
-├── Netfilx_Dashboard.pbix
-├── Netflix_Dashboard_Analysis_Report.pdf
+│   └── dashboard-preview.png
 └── README.md
 ```
 
 ---
 
-## 🚀 How to Run the Project
+## 🚀 How to Run
 
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/vishnuvardhan939/Netflix-Catalog-Analysis.git
-```
-
-### Step 2: Navigate to the Project Folder
-
-```bash
-cd Netflix-Catalog-Analysis
-```
-
-### Step 3: Install Required Library
-
-```bash
-pip install pandas
-```
-
-### Step 4: Run the Data Cleaning Script
-
-Before running, update the input and output file paths in `datasetcleaning.py` to match your local project folder.
-
-```bash
-python datasetcleaning.py
-```
-
-### Step 5: Open the Power BI Dashboard
-
-- Open `Netfilx_Dashboard.pbix` using Power BI Desktop.
-- If prompted, configure the data source to the cleaned CSV file.
-- Explore the dashboard using the available slicers and visualizations.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/vishnuvardhan939/Netflix-Catalog-Analysis.git
+   cd Netflix-Catalog-Analysis
+   ```
+2. Install Pandas:
+   ```bash
+   pip install pandas
+   ```
+3. Run the cleaning script from the project folder:
+   ```bash
+   python scripts/datasetcleaning.py
+   ```
+   If the script has file paths from your own computer, change them to `data/netflix_titles.csv` (input) and `data/cleaned_netflix_dataset.csv` (output).
+4. Open `dashboard/Netflix_Dashboard.pbix` in Power BI Desktop.
+5. If Power BI asks for the data source, point it to `data/cleaned_netflix_dataset.csv`.
 
 ---
 
-## ⚠️ Project Limitations
+## ⚠️ Limitations
 
-- The dataset ends on **September 25, 2021**, so it does not represent the current Netflix catalog.
-- Missing values were replaced with `Unknown` rather than recovered from external sources.
-- Country and genre columns contain multiple comma-separated values.
-- The dataset provides catalog information but does not include viewership, subscription, or revenue data.
-- The analysis describes historical patterns and does not establish causation.
+- The data ends on September 25, 2021, so it doesn't show today's catalog.
+- Missing values were set to `Unknown` and not filled from other sources.
+- Country and genre columns hold several values per row.
+- There is no viewership, subscriber or revenue data.
+- The analysis describes historical patterns and does not show causes.
 
 ---
 
 ## 🔮 Future Improvements
 
-- Automate the dataset refresh process.
-- Normalize country, genre, cast, and director columns.
+- Split the country, genre, cast and director columns into separate rows.
 - Add movie-duration and TV-season analysis.
-- Develop a detailed maturity-rating dashboard.
-- Add drill-through analysis for countries, genres, and individual titles.
-- Explore additional datasets to analyze content trends over time.
+- Add a maturity-rating page to the dashboard.
+- Add drill-through pages for countries, genres and titles.
+- Publish the dashboard online so it can be viewed without Power BI Desktop.
 
 ---
 
 ## 📄 Project Report
 
-A detailed project report covering data acquisition, data cleaning, dashboard development, and findings is available below:
-
-[📑 View Netflix Dashboard Analysis Report](Netflix_Dashboard_Analysis_Report.pdf)
+[📑 View Netflix Dashboard Analysis Report](dashboard/Netflix_Dashboard_Analysis_Report.pdf)
 
 ---
 
 ## 👨‍💻 Author
 
 **Vishnu Vardhan Thumpera**
-
 Aspiring Data Analyst | Python | Pandas | SQL | Power BI | Advanced Excel
 
-- **GitHub:** [vishnuvardhan939](https://github.com/vishnuvardhan939)
-- **LinkedIn:** [Connect with me](https://www.linkedin.com/in/vishnu-vardhan-426241433/)
-
----
-
-⭐ If you find this project useful, feel free to explore the repository and share your feedback.
+- GitHub: [vishnuvardhan939](https://github.com/vishnuvardhan939)
+- LinkedIn: [Connect with me](https://www.linkedin.com/in/vishnu-vardhan-426241433/)
